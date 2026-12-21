@@ -1,25 +1,24 @@
 /* ==========================================================================
-   EASY PERSONALIZATION CONFIG
-   Edit the values below to put your real name, links, email, and projects
-   across the entire portfolio automatically.
+   ASHWANI RATHORE — PORTFOLIO CONFIGURATION
+   Edit projects or add new links right here whenever you're ready.
    ========================================================================== */
 const PORTFOLIO_CONFIG = {
-  name: 'YOUR NAME',
+  name: 'Ashwani Rathore',
+  college: 'National Institute of Technology Delhi',
+  branch: 'Electrical Engineering',
+  phoneDisplay: '+91 99581 92248',
+  phoneRaw: '9958192248',
+  linkedin: 'https://www.linkedin.com/in/ashwani-rathore-27a6533aa/',
   lastUpdated: 'December 20, 2026',
-  email: 'you@example.com',
-  socials: [
-    { label: 'GitHub', url: 'https://github.com/yourusername' },
-    { label: 'LinkedIn', url: 'https://linkedin.com/in/yourusername' },
-    { label: 'Portfolio / Blog', url: '#top' }
-  ],
-  // Replace these ready-made slots with your own shipped projects & repo URLs
+
+  // Swap these placeholder links with your real repo/demo URLs anytime
   projects: [
     {
       index: '01',
       status: 'Template Slot',
       title: 'Bedrock AI Agent API',
       summary:
-        'Connect your AWS Bedrock foundation-model agent workflow behind a fast Python API with safe command execution helpers.',
+        'Connect your AWS Bedrock foundation-model agent workflow behind a FastAPI backend with safe Python command execution helpers.',
       tags: ['AWS Bedrock', 'FastAPI', 'Python', 'subprocess'],
       repoUrl: '#',
       demoUrl: '#'
@@ -29,7 +28,7 @@ const PORTFOLIO_CONFIG = {
       status: 'Template Slot',
       title: 'GitOps Kubernetes Pipeline',
       summary:
-        'End-to-end containerized delivery using CI workflows, Docker packaging, and declarative ArgoCD syncs to Kubernetes.',
+        'Automated CI/CD pipeline using Docker packaging, CI workflows, and declarative ArgoCD deployments into Kubernetes.',
       tags: ['GitHub Actions', 'GitLab CI', 'ArgoCD', 'Docker', 'K8s'],
       repoUrl: '#',
       demoUrl: '#'
@@ -37,9 +36,9 @@ const PORTFOLIO_CONFIG = {
     {
       index: '03',
       status: 'Template Slot',
-      title: 'Cross-Platform Audio / GUI App',
+      title: 'Cross-Platform C++ / JUCE App',
       summary:
-        'Showcase C++ application or audio plug-in work built on the cross-platform JUCE framework.',
+        'Showcase desktop GUI or audio plug-in projects built using C++ and the cross-platform JUCE framework.',
       tags: ['C++', 'JUCE', 'Linux / Ubuntu'],
       repoUrl: '#',
       demoUrl: '#'
@@ -49,7 +48,7 @@ const PORTFOLIO_CONFIG = {
       status: 'Template Slot',
       title: 'Full-Stack Web App & Schema',
       summary:
-        'Design-to-code React interface backed by Node.js, relational SQL modeling, and typed Prisma schema definitions.',
+        'Design-to-code React interface backed by Node.js, PostgreSQL/MySQL modeling, and Prisma ORM schema configuration.',
       tags: ['React.js', 'Figma', 'Node.js', 'PostgreSQL', 'Prisma'],
       repoUrl: '#',
       demoUrl: '#'
@@ -58,7 +57,7 @@ const PORTFOLIO_CONFIG = {
 };
 
 /* ==========================================================================
-   SECTION 1: OVERVIEW MATRIX (from My Tech Stack Inventory)
+   SECTION 1: OVERVIEW MATRIX
    ========================================================================== */
 const OVERVIEW_MATRIX = [
   {
@@ -140,7 +139,7 @@ const STACK_ITEMS = [
     summary: 'Core language spanning interactive frontend web interfaces and Node.js backend runtimes.',
     details: [
       'Used across browser UI logic, component frameworks, and DOM scripting.',
-      'Bridges seamlessly into server-side development and tooling with Node.js.'
+      'Bridges into server-side development and build tooling with Node.js.'
     ],
     tags: ['Frontend', 'Node.js', 'Full-Stack']
   },
@@ -149,10 +148,10 @@ const STACK_ITEMS = [
     code: 'C++',
     category: 'languages',
     catLabel: 'Languages',
-    summary: 'Systems and application-level development paired with cross-platform GUI/audio framework experience.',
+    summary: 'Systems and application-level development paired with cross-platform framework experience.',
     details: [
       'Applied to performance-focused desktop and cross-platform software.',
-      'Paired directly with JUCE for GUI, audio applications, and plug-ins.'
+      'Paired with JUCE for GUI, audio applications, and plug-ins.'
     ],
     tags: ['Systems', 'Applications', 'JUCE']
   },
@@ -161,9 +160,9 @@ const STACK_ITEMS = [
     code: 'SH',
     category: 'languages',
     catLabel: 'Languages & DevOps',
-    summary: 'Command-line glue scripting for Linux server administration and repeatable DevOps pipelines.',
+    summary: 'Command-line glue scripting supporting Linux server administration and repeatable DevOps pipelines.',
     details: [
-      'Supports automated builds, server setup, and CI/CD task orchestration.',
+      'Automates builds, server configuration, and CI/CD tasks.',
       'Cross-referenced between Programming Languages and the DevOps Toolkit.'
     ],
     tags: ['CLI', 'Linux', 'CI/CD', 'Automation']
@@ -173,15 +172,15 @@ const STACK_ITEMS = [
     code: 'H5',
     category: 'frontend',
     catLabel: 'Frontend & Languages',
-    summary: 'Foundational markup and styling languages for building responsive, structured web interfaces.',
+    summary: 'Foundational markup and styling languages for building clean, responsive web interfaces.',
     details: [
-      'Semantic document structure paired with modern CSS layout and animation.',
-      'Core building block behind React.js UIs and static sites like this portfolio.'
+      'Semantic document structure paired with modern responsive CSS layouts.',
+      'Core foundation behind React.js interfaces and standalone web projects.'
     ],
     tags: ['Semantic HTML', 'Responsive CSS', 'UI']
   },
 
-  // DevOps, CI/CD & OS
+  // DevOps, CI/CD & Operating Systems
   {
     name: 'GitHub Actions',
     code: 'GA',
@@ -189,8 +188,8 @@ const STACK_ITEMS = [
     catLabel: 'DevOps & CI/CD',
     summary: 'Automated CI/CD workflows defined in .github/workflows/*.yml for builds, tests, and deployments.',
     details: [
-      'Declarative YAML workflow automation integrated right into GitHub repos.',
-      'Runs repeatable checks, container builds, and deployment triggers.'
+      'Declarative YAML workflow automation integrated inside GitHub repositories.',
+      'Handles repeatable builds, automated checks, and deployment triggers.'
     ],
     tags: ['CI/CD', 'YAML', '.github/workflows']
   },
@@ -201,8 +200,8 @@ const STACK_ITEMS = [
     catLabel: 'DevOps & CI/CD',
     summary: 'Stage- and DAG-based pipelines configured via .gitlab-ci.yml with source control and registries.',
     details: [
-      'Supports stage-based and DAG-directed execution for fast CI/CD runs.',
-      'Combines source control, pipelines, and integrated container registries.'
+      'Supports stage-based and DAG-directed execution for efficient pipelines.',
+      'Combines source control, CI/CD pipelines, and integrated container registries.'
     ],
     tags: ['CI/CD', 'DAG Pipelines', '.gitlab-ci.yml', 'Registries']
   },
@@ -213,7 +212,7 @@ const STACK_ITEMS = [
     catLabel: 'DevOps & CI/CD',
     summary: 'Automation server for building, testing, and deploying continuous integration and delivery pipelines.',
     details: [
-      'Flexible CI/CD orchestration for custom build agents and release workflows.'
+      'Flexible CI/CD orchestration for custom build runners and release workflows.'
     ],
     tags: ['CI/CD', 'Automation Server', 'Pipelines']
   },
@@ -225,7 +224,7 @@ const STACK_ITEMS = [
     summary: 'Declarative GitOps continuous delivery tool for Kubernetes deployments.',
     details: [
       'Keeps cluster state synchronized declaratively from Git repositories.',
-      'Streamlines rollbacks, drift visibility, and continuous Kubernetes delivery.'
+      'Simplifies drift visibility, rollbacks, and continuous Kubernetes delivery.'
     ],
     tags: ['GitOps', 'Kubernetes', 'Continuous Delivery']
   },
@@ -236,8 +235,8 @@ const STACK_ITEMS = [
     catLabel: 'Containers',
     summary: 'Application containerization and portable image packaging for consistent environments.',
     details: [
-      'Packages apps and dependencies to run reliably across dev, CI, and EC2/K8s.',
-      'Core layer feeding container registries and orchestration clusters.'
+      'Packages apps and dependencies to run reliably across dev, CI, EC2, and K8s.',
+      'Feeds container registries and orchestrated deployment clusters.'
     ],
     tags: ['Containers', 'Images', 'Packaging']
   },
@@ -248,8 +247,8 @@ const STACK_ITEMS = [
     catLabel: 'Orchestration',
     summary: 'Container orchestration for scaling, scheduling, and managing deployed workloads.',
     details: [
-      'Pairs with Docker images and ArgoCD GitOps continuous delivery.',
-      'Supports resilient scaling and declarative cluster operations.'
+      'Pairs with Docker container images and ArgoCD GitOps continuous delivery.',
+      'Supports resilient scaling and declarative deployment management.'
     ],
     tags: ['Orchestration', 'Scaling', 'Deployments']
   },
@@ -260,13 +259,13 @@ const STACK_ITEMS = [
     catLabel: 'Operating Systems',
     summary: 'Primary server and desktop environments for development, administration, and container workloads.',
     details: [
-      'Foundation for local dev, EC2 cloud instances, and CI/CD runners.',
-      'Paired with shell scripting for day-to-day server operations.'
+      'Foundation for local development, AWS EC2 instances, and CI/CD runners.',
+      'Paired with shell scripting for daily server operations.'
     ],
     tags: ['Ubuntu', 'Server Admin', 'Containers']
   },
 
-  // AI Agents & Python Ecosystem
+  // AI Agents, Cloud & Python Ecosystem
   {
     name: 'AWS Bedrock',
     code: 'BR',
@@ -274,8 +273,8 @@ const STACK_ITEMS = [
     catLabel: 'AI Agents & AWS',
     summary: 'Managed AWS service for building and running AI agent workflows with foundation models.',
     details: [
-      'Cross-referenced across both AI Agents/Python Ecosystem and AWS Cloud Infrastructure.',
-      'Exposed cleanly to apps and users via Python/FastAPI endpoints.'
+      'Cross-referenced across both AI Agents/Python Ecosystem and AWS Cloud.',
+      'Exposed cleanly to web clients and services via FastAPI endpoints.'
     ],
     tags: ['Foundation Models', 'AI Agents', 'AWS Managed']
   },
@@ -286,8 +285,8 @@ const STACK_ITEMS = [
     catLabel: 'Python Ecosystem',
     summary: 'Lightweight Python API framework used for exposing AI agents and backend endpoints.',
     details: [
-      'Rapid, typed endpoint development for agent orchestration and services.',
-      'Natural bridge between frontend apps, Python logic, and AWS Bedrock.'
+      'Clean, fast endpoint development for AI agent workflows and APIs.',
+      'Connects frontend applications with Python services and Amazon Bedrock.'
     ],
     tags: ['Python API', 'REST', 'AI Serving']
   },
@@ -298,7 +297,7 @@ const STACK_ITEMS = [
     catLabel: 'Python Ecosystem',
     summary: 'Python package for fast numerical computation and array/data manipulation.',
     details: [
-      'Core numeric tool supporting data processing and analytical workflows in Python.'
+      'Core scientific/numeric tool supporting data processing workflows in Python.'
     ],
     tags: ['Numerical Computing', 'Arrays', 'Data']
   },
@@ -307,11 +306,11 @@ const STACK_ITEMS = [
     code: 'OS',
     category: 'ai',
     catLabel: 'Python Automation',
-    summary: 'Standard-library modules (subprocess, os, shlex) for executing shell and OS commands safely.',
+    summary: 'Standard-library modules (subprocess, os, shlex) for executing shell and OS commands programmatically.',
     details: [
       'subprocess: spawn and manage external processes with captured output.',
-      'os: interface cleanly with environment variables, paths, and OS utilities.',
-      'shlex: safely split and quote shell command strings.'
+      'os: work with paths, environment variables, and OS utilities.',
+      'shlex: safely parse and quote shell command strings.'
     ],
     tags: ['subprocess', 'os', 'shlex', 'CLI']
   },
@@ -322,10 +321,9 @@ const STACK_ITEMS = [
     code: 'JU',
     category: 'cpp-js',
     catLabel: 'C++ Frameworks',
-    summary: 'Open-source cross-platform C++ framework for desktop/mobile GUIs, audio apps, and plug-ins.',
+    summary: 'Open-source cross-platform C++ framework for desktop/mobile GUIs, audio applications, and plug-ins.',
     details: [
-      'Enables cross-platform application UI and real-time audio development in C++.',
-      'Supports desktop, mobile, and audio plug-in architectures.'
+      'Supports cross-platform graphical interfaces and audio plug-in architectures in C++.'
     ],
     note: 'Logged from input "Juice" — confirm if a different C++ library was intended.',
     tags: ['C++', 'Cross-Platform', 'GUI', 'Audio']
@@ -337,7 +335,7 @@ const STACK_ITEMS = [
     catLabel: 'JS Runtime & Backend',
     summary: 'JavaScript runtime powering backend services, build tooling, and package management.',
     details: [
-      'Supports server-side APIs, CLI tooling, and full-stack JS workflows.'
+      'Enables server-side JavaScript APIs, developer tooling, and full-stack workflows.'
     ],
     tags: ['Runtime', 'Backend', 'Tooling']
   },
@@ -348,8 +346,7 @@ const STACK_ITEMS = [
     catLabel: 'JS Ecosystem',
     summary: 'Broader ecosystem of JavaScript libraries and frameworks used across web and server tasks.',
     details: [
-      'Flexible toolkit spanning frontend interactivity and server-side utilities.',
-      'Room reserved in Section 3 to log specific additional frameworks as added.'
+      'Supports modular web interfaces and server-side JavaScript utilities.'
     ],
     tags: ['Ecosystem', 'Web', 'Full-Stack']
   },
@@ -362,10 +359,10 @@ const STACK_ITEMS = [
     catLabel: 'Frontend UI',
     summary: 'Component-based frontend library for building modern, maintainable user interfaces.',
     details: [
-      'Modular component architecture paired with responsive HTML/CSS styling.',
-      'Connects cleanly to FastAPI, Node.js, and managed AI backends.'
+      'Reusable component architecture paired with responsive HTML and CSS.',
+      'Integrates smoothly with FastAPI, Node.js, and managed AI backends.'
     ],
-    tags: ['Components', 'SPA', 'UI Library']
+    tags: ['Components', 'UI Library', 'Web Apps']
   },
   {
     name: 'Figma',
@@ -374,8 +371,7 @@ const STACK_ITEMS = [
     catLabel: 'UI/UX Design',
     summary: 'UI/UX design, prototyping, and visual layout workflows bridging design directly to code.',
     details: [
-      'Creates design systems, wireframes, and interactive prototypes before coding.',
-      'Sharpens visual direction when building interfaces manually or with AI assistance.'
+      'Used for wireframing, design systems, and translating clean layouts into code.'
     ],
     tags: ['UI/UX', 'Prototyping', 'Design Systems']
   },
@@ -384,10 +380,10 @@ const STACK_ITEMS = [
     code: 'CC',
     category: 'frontend',
     catLabel: 'AI-Assisted Dev',
-    summary: 'Structured prompt engineering workflows to accelerate UI and frontend code generation.',
+    summary: 'Structured prompting workflows to accelerate UI and frontend code generation with Claude Code.',
     details: [
-      'Uses clear instructions, constraints, and visual/design direction.',
-      'Speeds up turning specs and layouts into clean, usable frontend code.'
+      'Applies clear instructions, constraints, and frontend design direction.',
+      'Speeds up turning ideas and specs into polished interfaces.'
     ],
     tags: ['Prompt Engineering', 'AI Workflow', 'Frontend']
   },
@@ -400,7 +396,7 @@ const STACK_ITEMS = [
     catLabel: 'Databases',
     summary: 'Open-source relational database system for SQL workloads, complex queries, and reliable storage.',
     details: [
-      'Strong SQL feature set suited for structured application data and analytics.',
+      'Strong SQL feature set for structured application data and analytics.',
       'Pairs smoothly with Prisma ORM and Python/Node.js backends.'
     ],
     tags: ['SQL', 'RDBMS', 'Complex Queries']
@@ -412,7 +408,7 @@ const STACK_ITEMS = [
     catLabel: 'Databases',
     summary: 'Open-source relational database management system (RDBMS) for structured SQL storage.',
     details: [
-      'Widely supported backend data store for web applications and APIs.'
+      'Reliable relational database backing web apps and API services.'
     ],
     tags: ['SQL', 'RDBMS', 'Backend Storage']
   },
@@ -424,9 +420,9 @@ const STACK_ITEMS = [
     summary: 'Data modeling and ORM configuration written in Prisma Schema Language (schema.prisma).',
     details: [
       'Defines datasources, generators, models, relations, and enums in PSL.',
-      'Provides typed database access over relational stores like PostgreSQL and MySQL.'
+      'Provides typed ORM access over PostgreSQL and MySQL.'
     ],
-    note: 'schema.prisma is standard through Prisma ORM 7; Prisma ORM 8 release candidates transition to a contract.prisma data contract model.',
+    note: 'schema.prisma is the standard configuration file through Prisma ORM 7; Prisma ORM 8 release candidates transition to a contract.prisma data contract model.',
     tags: ['schema.prisma', 'PSL', 'Data Modeling']
   },
 
@@ -439,7 +435,7 @@ const STACK_ITEMS = [
     summary: 'Cloud virtual servers for hosting Linux/Ubuntu workloads, Docker containers, apps, and CI/CD runners.',
     details: [
       'Flexible virtual machine instances running containerized and server apps.',
-      'Supports self-hosted CI/CD runners and custom Linux environments.'
+      'Hosts self-managed CI/CD runners and Linux/Ubuntu environments.'
     ],
     tags: ['Compute', 'Virtual Servers', 'Linux']
   },
@@ -450,8 +446,8 @@ const STACK_ITEMS = [
     catLabel: 'AWS Storage',
     summary: 'Scalable object storage using buckets for files, backups, static assets, and lifecycle policies.',
     details: [
-      'Supports bucket versioning, static asset hosting, and backup storage.',
-      'Uses storage lifecycle policies to manage retention and cost.'
+      'Uses bucket versioning, static asset storage, and backup policies.',
+      'Applies storage lifecycle rules to manage retention and cost.'
     ],
     tags: ['Object Storage', 'Buckets', 'Versioning', 'Lifecycle']
   },
@@ -462,8 +458,8 @@ const STACK_ITEMS = [
     catLabel: 'AWS Security',
     summary: 'Users, groups, roles, policies, and MFA enforcing least-privilege access across AWS resources.',
     details: [
-      'Controls identity and authorization across EC2, S3, VPC, and Bedrock.',
-      'Applies least-privilege policies and MFA hardening.'
+      'Governs access across EC2, S3, VPC, and Amazon Bedrock.',
+      'Applies least-privilege IAM policies and MFA protection.'
     ],
     tags: ['Least Privilege', 'Roles', 'Policies', 'MFA']
   },
@@ -474,11 +470,11 @@ const STACK_ITEMS = [
     catLabel: 'AWS Networking',
     summary: 'Logically isolated virtual network inside AWS covering subnets, routing, gateways, and peering.',
     details: [
-      'CIDR blocks, public/private subnets, and custom route tables.',
+      'CIDR blocks, public/private subnets, and route tables.',
       'Internet Gateways, NAT Gateways, and VPC Peering.',
-      'Layered traffic filtering via Security Groups and NACLs.'
+      'Layered traffic filtering with Security Groups and NACLs.'
     ],
-    note: 'Added based on "AWS virtual cloud machine" — confirm whether this referred to Amazon VPC networking alongside Amazon EC2 virtual machines.',
+    note: 'Added based on "AWS virtual cloud machine" — confirm whether this referred to Amazon VPC for virtual networking alongside Amazon EC2 for virtual machines.',
     tags: ['CIDR', 'Subnets', 'Security Groups', 'NACLs', 'Peering']
   }
 ];
@@ -488,114 +484,50 @@ const STACK_ITEMS = [
    ========================================================================== */
 const ROADMAP_NOTES = [
   {
-    tag: 'note 01',
+    tag: 'Track 01',
     title: 'Additional Databases & Storage',
-    body: 'MySQL, PostgreSQL, and Prisma are documented above. Ready to add NoSQL databases, caching layers, or vector stores.'
+    body: 'MySQL, PostgreSQL, and Prisma are documented above. Add NoSQL databases, caching layers, or vector stores here when ready.'
   },
   {
-    tag: 'note 02',
-    title: 'Cloud Services & IaC',
-    body: 'Core AWS (EC2, S3, IAM, VPC, Bedrock) covered. Next slots: Terraform, Ansible, RDS, Lambda, or CloudWatch.'
+    tag: 'Track 02',
+    title: 'Additional Cloud Services & IaC',
+    body: 'Core AWS services (EC2, S3, IAM, VPC, Bedrock) are covered. Future additions: Terraform, Ansible, RDS, Lambda, or CloudWatch.'
   },
   {
-    tag: 'note 03',
+    tag: 'Track 03',
     title: 'Observability & Security',
-    body: 'Open track for logging, metrics monitoring, alerting, and DevSecOps security scanners.'
+    body: 'Add monitoring, logging, alerting, and DevSecOps security scanner tooling as projects expand.'
   },
   {
-    tag: 'note 04',
-    title: 'Frameworks & Learning Track',
-    body: 'Log new Node.js/JavaScript frameworks, backend libraries, and experiments as they enter active use.'
+    tag: 'Track 04',
+    title: 'Other Frameworks & Learning Track',
+    body: 'Document specific additional Node.js/JavaScript frameworks or new backend tools over time.'
   },
   {
-    tag: 'note 05',
+    tag: 'Track 05',
     title: 'Projects Using This Stack',
-    body: 'Link live demos, GitHub repositories, and architecture write-ups directly into PORTFOLIO_CONFIG.projects.'
+    body: 'Link live demos, GitHub repositories, and portfolio write-ups directly into PORTFOLIO_CONFIG.projects.'
   }
 ];
 
 /* ==========================================================================
-   INTERACTIVE TERMINAL COMMANDS
-   ========================================================================== */
-const TERMINAL_COMMANDS = {
-  help: () => [
-    '<span class="t-cmd">$ help</span>',
-    '<span class="t-dim">Available commands:</span>',
-    '  <span class="t-key">overview</span>  &mdash; 8-category inventory snapshot',
-    '  <span class="t-key">devops</span>    &mdash; CI/CD, GitOps, Docker, K8s',
-    '  <span class="t-key">ai</span>        &mdash; Bedrock, FastAPI, NumPy, CLI',
-    '  <span class="t-key">aws</span>       &mdash; EC2, S3, IAM, VPC, Bedrock',
-    '  <span class="t-key">db</span>        &mdash; MySQL, PostgreSQL, Prisma',
-    '  <span class="t-key">cpp</span>       &mdash; C++ &amp; JUCE framework',
-    '  <span class="t-key">frontend</span>  &mdash; React, Figma, Claude Code',
-    '  <span class="t-key">clear</span>     &mdash; clear console output'
-  ],
-  overview: () => [
-    '<span class="t-cmd">$ cat inventory.summary</span>',
-    `<span class="t-key">updated:</span> ${PORTFOLIO_CONFIG.lastUpdated}`,
-    `<span class="t-key">domains:</span> ${OVERVIEW_MATRIX.length} core categories`,
-    `<span class="t-key">items:</span>   ${STACK_ITEMS.length} documented tools`,
-    '<span class="t-key">focus:</span>   Full-stack, Cloud (AWS), GitOps &amp; AI Agents'
-  ],
-  devops: () => [
-    '<span class="t-cmd">$ ls ./devops-toolkit</span>',
-    '<span class="t-key">ci/cd:</span>      GitHub Actions, GitLab CI (DAG), Jenkins',
-    '<span class="t-key">gitops:</span>     ArgoCD (declarative Kubernetes CD)',
-    '<span class="t-key">containers:</span> Docker &rarr; Kubernetes',
-    '<span class="t-key">os/glue:</span>    Linux, Ubuntu, Shell Scripting'
-  ],
-  ai: () => [
-    '<span class="t-cmd">$ python3 -m stack.ai</span>',
-    '<span class="t-key">agents:</span>  Amazon Bedrock (foundation models)',
-    '<span class="t-key">api:</span>     FastAPI (agent &amp; backend serving)',
-    '<span class="t-key">data:</span>    NumPy numerical/array ops',
-    '<span class="t-key">system:</span>  subprocess, os, shlex'
-  ],
-  aws: () => [
-    '<span class="t-cmd">$ aws sts list-documented-services</span>',
-    '<span class="t-key">EC2</span>     &mdash; virtual servers &amp; CI/CD runners',
-    '<span class="t-key">S3</span>      &mdash; buckets, versioning, lifecycle',
-    '<span class="t-key">IAM</span>     &mdash; roles, policies, MFA (least priv)',
-    '<span class="t-key">VPC</span>     &mdash; CIDR, subnets, NAT/IGW, SGs, NACLs',
-    '<span class="t-key">Bedrock</span> &mdash; managed AI agent workflows'
-  ],
-  db: () => [
-    '<span class="t-cmd">$ prisma --status</span>',
-    '<span class="t-key">sql:</span>    PostgreSQL, MySQL',
-    '<span class="t-key">orm:</span>    Prisma ORM (schema.prisma / PSL)',
-    '<span class="t-dim">note: Prisma 8 RC transitions to contract.prisma</span>'
-  ],
-  cpp: () => [
-    '<span class="t-cmd">$ g++ --stack</span>',
-    '<span class="t-key">lang:</span>      C++ (systems &amp; apps)',
-    '<span class="t-key">framework:</span> JUCE (cross-platform GUI &amp; audio)'
-  ],
-  frontend: () => [
-    '<span class="t-cmd">$ ls ./frontend-ux</span>',
-    '<span class="t-key">ui:</span>      HTML, CSS, React.js',
-    '<span class="t-key">design:</span>  Figma (design-to-code systems)',
-    '<span class="t-key">ai-dev:</span>  Prompt engineering for Claude Code'
-  ]
-};
-
-/* ==========================================================================
-   ARCHITECTURE NODE DESCRIPTIONS
+   ARCHITECTURE LAYER NOTES
    ========================================================================== */
 const ARCH_INFO = {
   frontend:
-    'Frontend & UX: React.js, HTML & CSS interfaces designed in Figma and accelerated with structured Claude Code prompt engineering — calling FastAPI / Node.js backends.',
+    'Frontend & Design: React.js, HTML, and CSS interfaces crafted with Figma design systems and Claude Code prompt engineering — communicating cleanly with backend APIs.',
   backend:
-    'APIs, AI Agents & Apps: FastAPI exposes AWS Bedrock foundation-model agents alongside NumPy & subprocess/os/shlex automation, plus Node.js services and C++/JUCE apps.',
+    'Services & AI Agents: FastAPI exposes AWS Bedrock foundation-model agents alongside NumPy and subprocess/os/shlex automation, plus Node.js services and C++/JUCE applications.',
   data:
-    'Persistence: PostgreSQL and MySQL handle relational SQL workloads, modeled cleanly with Prisma ORM (schema.prisma / PSL; contract.prisma in Prisma 8 RC).',
+    'Databases & ORM: PostgreSQL and MySQL handle relational SQL storage, modeled with Prisma ORM (schema.prisma / PSL; contract.prisma in Prisma ORM 8 RC).',
   devops:
-    'CI/CD & GitOps: GitHub Actions, GitLab CI (DAG), and Jenkins package Docker images and trigger declarative ArgoCD deployments into Kubernetes on Linux/Ubuntu.',
+    'CI/CD & GitOps: GitHub Actions, GitLab CI (DAG), and Jenkins package Docker images and deliver declaratively via ArgoCD into Kubernetes on Linux/Ubuntu.',
   aws:
-    'AWS Foundation: Isolated VPC networking (CIDR, subnets, NAT/IGW, SGs, NACLs, peering) secures EC2 compute, S3 object storage, IAM least-privilege access, and Bedrock.'
+    'AWS Cloud Foundation: Amazon VPC networking (CIDR, subnets, NAT/IGW, Security Groups, NACLs, Peering) isolates EC2 compute, S3 storage, IAM least-privilege access, and Bedrock.'
 };
 
 /* ==========================================================================
-   INITIALIZATION & DOM HELPERS
+   HELPERS & INITIALIZATION
    ========================================================================== */
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
@@ -613,56 +545,32 @@ function showToast(msg) {
   toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2300);
 }
 
+async function copyText(text, successMsg) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(successMsg);
+  } catch {
+    showToast(`Please copy manually: ${text}`);
+  }
+}
+
 function applyConfig() {
   $('#brandName').textContent = PORTFOLIO_CONFIG.name;
   $('#footerName').textContent = PORTFOLIO_CONFIG.name;
   $('#lastUpdatedBadge').textContent = PORTFOLIO_CONFIG.lastUpdated;
   $('#yearNow').textContent = new Date().getFullYear();
-
-  const emailLink = $('#emailLink');
-  emailLink.href = `mailto:${PORTFOLIO_CONFIG.email}`;
-  $('#emailText').textContent = PORTFOLIO_CONFIG.email;
-
-  const socialRow = $('#socialRow');
-  socialRow.innerHTML = PORTFOLIO_CONFIG.socials
-    .map((s) => `<a class="social-pill" href="${s.url}" ${s.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}>${s.label} &nearr;</a>`)
-    .join('');
-
-  // Dynamic honest counts
   $('#statDomains').textContent = OVERVIEW_MATRIX.length;
   $('#statTools').textContent = STACK_ITEMS.length;
 }
 
-/* ---------- Theme Toggle (Dark Ink / Paper Zine) ---------- */
-function initTheme() {
-  const root = document.documentElement;
-  const toggle = $('#themeToggle');
-  const label = $('#themeLabel');
-  const saved = localStorage.getItem('portfolio-theme');
-
-  const setTheme = (theme) => {
-    root.setAttribute('data-theme', theme);
-    label.textContent = theme === 'dark' ? 'Paper Mode' : 'Ink Mode';
-    localStorage.setItem('portfolio-theme', theme);
-  };
-
-  setTheme(saved === 'paper' ? 'paper' : 'dark');
-
-  toggle.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'dark' ? 'paper' : 'dark';
-    setTheme(next);
-    showToast(next === 'paper' ? 'Switched to Paper Zine mode' : 'Switched to Carbon Ink mode');
-  });
-}
-
-/* ---------- Mobile Nav & Header Scroll ---------- */
+/* ---------- Header & Scroll Spy ---------- */
 function initHeader() {
   const header = $('#siteHeader');
   const menuToggle = $('#menuToggle');
   const mainNav = $('#mainNav');
 
   const onScroll = () => {
-    header.classList.toggle('is-scrolled', window.scrollY > 18);
+    header.classList.toggle('is-scrolled', window.scrollY > 14);
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
     $('#scrollProgress').style.width = `${pct}%`;
@@ -683,7 +591,6 @@ function initHeader() {
     });
   });
 
-  // Active nav highlight on scroll
   const sections = $$('section[id]');
   const navMap = new Map(
     $$('.nav-link[href^="#"]').map((a) => [a.getAttribute('href').slice(1), a])
@@ -698,13 +605,20 @@ function initHeader() {
         if (active) active.classList.add('is-active');
       });
     },
-    { rootMargin: '-38% 0px -52% 0px' }
+    { rootMargin: '-36% 0px -54% 0px' }
   );
 
   sections.forEach((sec) => spy.observe(sec));
 }
 
-/* ---------- Filter Pills & Stack Grid ---------- */
+/* ---------- Copy Phone ---------- */
+function initContactCopy() {
+  const handleCopy = () => copyText(PORTFOLIO_CONFIG.phoneRaw, `Copied ${PORTFOLIO_CONFIG.phoneDisplay}`);
+  $('#heroCopyPhone')?.addEventListener('click', handleCopy);
+  $('#copyPhoneBtn')?.addEventListener('click', handleCopy);
+}
+
+/* ---------- Filters & Tech Stack Grid ---------- */
 function renderFilters() {
   const container = $('#filterPills');
   container.innerHTML = CATEGORIES.map(
@@ -716,9 +630,9 @@ function renderFilters() {
     btn.addEventListener('click', () => {
       activeCategory = btn.dataset.cat;
       $$('.filter-pill', container).forEach((p) => {
-        const isAct = p === btn;
-        p.classList.toggle('is-active', isAct);
-        p.setAttribute('aria-selected', String(isAct));
+        const active = p === btn;
+        p.classList.toggle('is-active', active);
+        p.setAttribute('aria-selected', String(active));
       });
       renderStack();
     });
@@ -749,9 +663,9 @@ function renderStack() {
   if (!items.length) {
     grid.innerHTML = `
       <div class="empty-state">
-        <h3>No matches in the sketchbook</h3>
-        <p>Try searching for <code>Python</code>, <code>ArgoCD</code>, <code>Prisma</code>, <code>VPC</code>, or <code>JUCE</code>.</p>
-        <button type="button" class="btn btn-lemon btn-sm" id="resetFilterBtn">Reset Filters</button>
+        <h3>No matching tools found</h3>
+        <p>Try searching for Python, ArgoCD, Prisma, VPC, or JUCE.</p>
+        <button type="button" class="btn btn-primary btn-sm" id="resetFilterBtn">Reset Filters</button>
       </div>`;
     $('#resetFilterBtn')?.addEventListener('click', () => {
       activeCategory = 'all';
@@ -767,16 +681,16 @@ function renderStack() {
   grid.innerHTML = items
     .map(
       (item, idx) => `
-      <button type="button" class="stack-card" data-name="${item.name}" style="animation-delay:${Math.min(idx * 24, 260)}ms">
+      <button type="button" class="stack-card cat-${item.category}" data-name="${item.name}" style="animation-delay:${Math.min(idx * 22, 240)}ms">
         <div class="stack-card-top">
-          <span class="tech-monogram" aria-hidden="true">${item.code}</span>
-          <span class="stack-cat-tag">${item.catLabel}</span>
+          <span class="tech-badge" aria-hidden="true">${item.code}</span>
+          <span class="stack-cat-label">${item.catLabel}</span>
         </div>
         <h3>${item.name}</h3>
         <p>${item.summary}</p>
         <div class="stack-card-foot">
           <span class="stack-mini-tag">${item.tags[0]}</span>
-          <span class="inspect-link">Notes &rarr;</span>
+          <span class="inspect-link">Details &rarr;</span>
         </div>
       </button>`
     )
@@ -806,16 +720,6 @@ function initSearch() {
     clearBtn.hidden = true;
     input.focus();
     renderStack();
-  });
-
-  // Press "/" anywhere to jump to search
-  document.addEventListener('keydown', (e) => {
-    const tag = document.activeElement?.tagName;
-    if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
-      e.preventDefault();
-      input.focus();
-      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
   });
 }
 
@@ -868,6 +772,31 @@ function initDrawer() {
   });
 }
 
+/* ---------- Interactive Architecture ---------- */
+function initArchitecture() {
+  const nodes = $$('.arch-node');
+  const caption = $('#archCaption p');
+  const defaultText = caption.textContent;
+
+  const activate = (nodeId) => {
+    nodes.forEach((n) => {
+      const id = n.dataset.node;
+      n.classList.toggle('is-active', id === nodeId);
+      n.classList.toggle('is-dimmed', Boolean(nodeId) && id !== nodeId);
+    });
+    caption.textContent = nodeId ? ARCH_INFO[nodeId] : defaultText;
+  };
+
+  nodes.forEach((n) => {
+    const id = n.dataset.node;
+    n.addEventListener('mouseenter', () => activate(id));
+    n.addEventListener('focus', () => activate(id));
+    n.addEventListener('click', () => activate(n.classList.contains('is-active') ? null : id));
+    n.addEventListener('mouseleave', () => activate(null));
+    n.addEventListener('blur', () => activate(null));
+  });
+}
+
 /* ---------- Matrix Table ---------- */
 function renderMatrix() {
   $('#matrixBody').innerHTML = OVERVIEW_MATRIX.map(
@@ -879,30 +808,25 @@ function renderMatrix() {
     </tr>`
   ).join('');
 
-  $('#copyInventoryBtn').addEventListener('click', async () => {
+  $('#copyInventoryBtn').addEventListener('click', () => {
     const md = [
       '| Category | Core Technologies | Primary Focus |',
       '| --- | --- | --- |',
       ...OVERVIEW_MATRIX.map((r) => `| ${r.category} | ${r.technologies} | ${r.focus} |`)
     ].join('\n');
-    try {
-      await navigator.clipboard.writeText(md);
-      showToast('Copied Markdown matrix to clipboard!');
-    } catch {
-      showToast('Select the table to copy manually.');
-    }
+    copyText(md, 'Copied Markdown matrix to clipboard!');
   });
 }
 
-/* ---------- Projects & Roadmap Sticky Notes ---------- */
+/* ---------- Projects & Roadmap ---------- */
 function renderProjects() {
   $('#projectsGrid').innerHTML = PORTFOLIO_CONFIG.projects
     .map(
-      (p) => `
+      (p, i) => `
       <article class="project-card reveal">
-        <div class="project-sketch">
+        <div class="project-banner banner-${i % 4}">
           <span class="project-index">${p.index}</span>
-          <span class="project-status-badge">${p.status}</span>
+          <span class="project-status">${p.status}</span>
         </div>
         <div class="project-body">
           <h3>${p.title}</h3>
@@ -923,106 +847,15 @@ function renderProjects() {
 function renderRoadmap() {
   $('#roadmapBoard').innerHTML = ROADMAP_NOTES.map(
     (note) => `
-    <article class="sticky-note reveal">
-      <span class="sticky-label">${note.tag}</span>
+    <article class="roadmap-card reveal">
+      <span class="roadmap-step">${note.tag}</span>
       <h3>${note.title}</h3>
       <p>${note.body}</p>
     </article>`
   ).join('');
 }
 
-/* ---------- Interactive Architecture Diagram ---------- */
-function initArchitecture() {
-  const nodes = $$('.arch-node');
-  const edges = $$('.arch-edge');
-  const caption = $('#archCaption p');
-  const defaultText = caption.textContent;
-
-  const activate = (nodeId) => {
-    nodes.forEach((n) => {
-      const id = n.dataset.node;
-      n.classList.toggle('is-active', id === nodeId);
-      n.classList.toggle('is-dimmed', Boolean(nodeId) && id !== nodeId);
-    });
-    edges.forEach((e) => {
-      const connected = e.dataset.from === nodeId || e.dataset.to === nodeId;
-      e.classList.toggle('is-highlighted', Boolean(nodeId) && connected);
-      e.classList.toggle('is-dimmed', Boolean(nodeId) && !connected);
-    });
-    caption.textContent = nodeId ? ARCH_INFO[nodeId] : defaultText;
-  };
-
-  nodes.forEach((n) => {
-    const id = n.dataset.node;
-    n.addEventListener('mouseenter', () => activate(id));
-    n.addEventListener('focus', () => activate(id));
-    n.addEventListener('click', () => activate(n.classList.contains('is-active') ? null : id));
-    n.addEventListener('mouseleave', () => activate(null));
-    n.addEventListener('blur', () => activate(null));
-  });
-}
-
-/* ---------- Interactive Terminal ---------- */
-function initTerminal() {
-  const out = $('#terminalOutput');
-  const form = $('#terminalForm');
-  const input = $('#terminalInput');
-  const chips = $$('.term-chip');
-
-  const runCmd = (raw, reset = false) => {
-    const cmd = raw.trim().toLowerCase();
-    if (!cmd) return;
-    if (cmd === 'clear') {
-      out.innerHTML = '';
-      return;
-    }
-
-    const fn = TERMINAL_COMMANDS[cmd];
-    const lines = fn
-      ? fn()
-      : [
-          `<span class="t-cmd">$ ${cmd.replace(/[<>&]/g, '')}</span>`,
-          '<span class="t-dim">command not found. Try </span><span class="t-key">help</span><span class="t-dim">, aws, devops, ai, db, cpp, frontend, clear.</span>'
-        ];
-
-    const block = `<div class="t-block">${lines.map((l) => `<div class="t-line">${l}</div>`).join('')}</div>`;
-    if (reset) {
-      out.innerHTML = block;
-    } else {
-      out.insertAdjacentHTML('beforeend', block);
-      out.scrollTop = out.scrollHeight;
-    }
-
-    chips.forEach((c) => c.classList.toggle('is-active', c.dataset.cmd === cmd));
-  };
-
-  // Boot message
-  runCmd('overview', true);
-
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => runCmd(chip.dataset.cmd, true));
-  });
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    runCmd(input.value, false);
-    input.value = '';
-  });
-}
-
-/* ---------- Copy Email ---------- */
-function initCopyEmail() {
-  $('#copyEmailBtn').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(PORTFOLIO_CONFIG.email);
-      showToast(`Copied ${PORTFOLIO_CONFIG.email}`);
-    } catch {
-      showToast('Copy failed — please copy email from button.');
-    }
-  });
-}
-
-/* ---------- Scroll Reveal Observer ---------- */
+/* ---------- Scroll Reveal ---------- */
 function initReveals() {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -1033,52 +866,24 @@ function initReveals() {
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.1 }
   );
 
   $$('.reveal').forEach((el) => observer.observe(el));
 }
 
-/* ---------- Subtle Sketch Cursor (Desktop Only) ---------- */
-function initCursor() {
-  const cursor = $('#sketchCursor');
-  if (!cursor || window.matchMedia('(pointer: coarse)').matches) return;
-
-  window.addEventListener(
-    'mousemove',
-    (e) => {
-      cursor.style.opacity = '1';
-      cursor.style.left = `${e.clientX}px`;
-      cursor.style.top = `${e.clientY}px`;
-    },
-    { passive: true }
-  );
-
-  document.addEventListener('mouseleave', () => {
-    cursor.style.opacity = '0';
-  });
-
-  document.addEventListener('mouseover', (e) => {
-    const interactive = e.target.closest('a, button, .arch-node, input');
-    cursor.classList.toggle('is-active', Boolean(interactive));
-  });
-}
-
 /* ---------- Boot ---------- */
 document.addEventListener('DOMContentLoaded', () => {
   applyConfig();
-  initTheme();
   initHeader();
+  initContactCopy();
   renderFilters();
   renderStack();
   initSearch();
   initDrawer();
+  initArchitecture();
   renderMatrix();
   renderProjects();
   renderRoadmap();
-  initArchitecture();
-  initTerminal();
-  initCopyEmail();
   initReveals();
-  initCursor();
 });
