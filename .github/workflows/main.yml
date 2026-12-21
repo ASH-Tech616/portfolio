@@ -20,5 +20,5 @@ jobs:
           aws-region: us-east-1
 
       - name: Deploy the portfolio
-        run: aws s3 sync . s3://tws-portfolio-d --delete
+        run: aws s3 sync . s3://ash-frame --delete
           
