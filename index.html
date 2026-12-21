@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal engineering portfolio and living tech stack inventory covering Python, FastAPI, AWS Bedrock, DevOps/GitOps, Kubernetes, C++ JUCE, React.js, Node.js, and PostgreSQL/MySQL." />
+  <title>Portfolio — Tech Stack &amp; Engineering Sketchbook</title>
+
+  <!-- Fonts: crisp geometric display + handwritten ink notes + monospace specs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Hidden SVG filters & reusable hand-drawn assets -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0">
+    <defs>
+      <!-- Subtle ink wobble used only on decorative borders & doodles (keeps text razor sharp) -->
+      <filter id="sketch-wobble" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="marker-rough" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="12" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Top highlighter scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Subtle sketchy custom cursor (desktop pointer only) -->
+  <div class="sketch-cursor" id="sketchCursor" aria-hidden="true"></div>
+
+  <!-- Subtle paper grain overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- ==================== HEADER / NAV ==================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Go to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
+            <rect x="3" y="3" width="34" height="34" rx="5" fill="#f5e61b" stroke="#0c0c0a" stroke-width="3" />
+            <path d="M12 27L19 12L26 27M14.5 22H23.5" stroke="#0c0c0a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="30" cy="11" r="2.6" fill="#0c0c0a" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong id="brandName">YOUR NAME</strong>
+          <small>Living Stack &bull; 2026</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#stack" class="nav-link">Stack</a>
+        <a href="#architecture" class="nav-link">Architecture</a>
+        <a href="#matrix" class="nav-link">Matrix</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#roadmap" class="nav-link">Roadmap</a>
+        <a href="#contact" class="nav-link nav-cta">Say Hi &rarr;</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme" title="Toggle Dark Ink / Paper Zine theme">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span class="theme-label" id="themeLabel">Paper Mode</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero">
+      <div class="hero-doodles" aria-hidden="true">
+        <svg class="doodle doodle-star" viewBox="0 0 80 80" fill="none">
+          <path class="draw-stroke" d="M40 6L46 31L71 27L51 43L65 65L40 52L17 67L29 44L9 29L34 31L40 6Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+        </svg>
+        <svg class="doodle doodle-spiral" viewBox="0 0 120 60" fill="none">
+          <path class="draw-stroke" d="M6 42C24 10 38 10 42 32C46 52 28 52 34 26C42 4 70 8 78 30C84 48 102 42 114 14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+        <span class="doodle-note note-hero-1">built &amp; shipped &darr;</span>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill reveal">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Living Reference Document &bull; Last Updated <span id="lastUpdatedBadge">Dec 20, 2026</span></span>
+          </div>
+
+          <h1 class="hero-title reveal">
+            Engineering
+            <span class="highlight-wrap">
+              <span class="highlight-text">Full-Stack</span>
+              <span class="highlighter-bg" aria-hidden="true"></span>
+            </span>,
+            <span class="outline-text">Cloud &amp; AI</span>
+            <br />
+            with <span class="sketch-circle-wrap">grit &amp; code
+              <svg class="sketch-circle" viewBox="0 0 260 80" preserveAspectRatio="none" aria-hidden="true">
+                <path class="draw-stroke-circle" d="M22 44C20 18 112 6 205 16C255 21 258 58 202 68C128 80 18 72 16 40C15 26 42 14 78 11" stroke="#f5e61b" stroke-width="3.5" stroke-linecap="round" fill="none" />
+              </svg>
+            </span>.
+          </h1>
+
+          <p class="hero-subtitle reveal" id="heroSubtitle">
+            Systems-minded developer working across <strong>Python, C++ (JUCE), JavaScript/Node.js</strong>,
+            <strong>AWS Cloud &amp; Bedrock AI agents</strong>, <strong>GitOps &amp; Kubernetes pipelines</strong>,
+            relational databases, and <strong>UI/UX-driven frontends</strong>.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a href="#stack" class="btn btn-lemon">
+              Explore My Stack
+              <span class="btn-arrow" aria-hidden="true">&nearr;</span>
+            </a>
+            <a href="#architecture" class="btn btn-ink">
+              View System Map
+            </a>
+          </div>
+
+          <div class="hero-meta reveal">
+            <span class="hand-annotation">&larr; interactive! try the terminal</span>
+          </div>
+        </div>
+
+        <!-- Interactive Sketchbook Terminal Card -->
+        <div class="hero-visual reveal">
+          <div class="tape tape-top-left" aria-hidden="true"></div>
+          <div class="tape tape-top-right" aria-hidden="true"></div>
+          <div class="terminal-card">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="terminal-title">stack@inventory:~/2026</span>
+              <span class="terminal-badge">LIVE</span>
+            </div>
+
+            <div class="terminal-tabs" role="tablist" aria-label="Quick terminal commands">
+              <button class="term-chip is-active" type="button" data-cmd="overview">overview</button>
+              <button class="term-chip" type="button" data-cmd="devops">devops</button>
+              <button class="term-chip" type="button" data-cmd="ai">ai</button>
+              <button class="term-chip" type="button" data-cmd="aws">aws</button>
+              <button class="term-chip" type="button" data-cmd="db">db</button>
+            </div>
+
+            <div class="terminal-body" id="terminalOutput" aria-live="polite"></div>
+
+            <form class="terminal-form" id="terminalForm" autocomplete="off">
+              <span class="prompt">$</span>
+              <input type="text" id="terminalInput" placeholder="type: help, aws, devops, ai, cpp, frontend, db, clear" aria-label="Terminal command input" />
+              <button type="submit" aria-label="Run command">run</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MARQUEE TICKER ==================== -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>PYTHON</span><i class="sep">&#10022;</i>
+          <span>FASTAPI</span><i class="sep">&#10022;</i>
+          <span>AWS BEDROCK</span><i class="sep">&#10022;</i>
+          <span>KUBERNETES</span><i class="sep">&#10022;</i>
+          <span>ARGOCD</span><i class="sep">&#10022;</i>
+          <span>DOCKER</span><i class="sep">&#10022;</i>
+          <span>GITHUB ACTIONS</span><i class="sep">&#10022;</i>
+          <span>GITLAB CI/CD</span><i class="sep">&#10022;</i>
+          <span>JENKINS</span><i class="sep">&#10022;</i>
+          <span>C++ &bull; JUCE</span><i class="sep">&#10022;</i>
+          <span>REACT.JS</span><i class="sep">&#10022;</i>
+          <span>NODE.JS</span><i class="sep">&#10022;</i>
+          <span>POSTGRESQL</span><i class="sep">&#10022;</i>
+          <span>PRISMA ORM</span><i class="sep">&#10022;</i>
+          <span>FIGMA</span><i class="sep">&#10022;</i>
+          <span>EC2 &bull; S3 &bull; IAM &bull; VPC</span><i class="sep">&#10022;</i>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <span>PYTHON</span><i class="sep">&#10022;</i>
+          <span>FASTAPI</span><i class="sep">&#10022;</i>
+          <span>AWS BEDROCK</span><i class="sep">&#10022;</i>
+          <span>KUBERNETES</span><i class="sep">&#10022;</i>
+          <span>ARGOCD</span><i class="sep">&#10022;</i>
+          <span>DOCKER</span><i class="sep">&#10022;</i>
+          <span>GITHUB ACTIONS</span><i class="sep">&#10022;</i>
+          <span>GITLAB CI/CD</span><i class="sep">&#10022;</i>
+          <span>JENKINS</span><i class="sep">&#10022;</i>
+          <span>C++ &bull; JUCE</span><i class="sep">&#10022;</i>
+          <span>REACT.JS</span><i class="sep">&#10022;</i>
+          <span>NODE.JS</span><i class="sep">&#10022;</i>
+          <span>POSTGRESQL</span><i class="sep">&#10022;</i>
+          <span>PRISMA ORM</span><i class="sep">&#10022;</i>
+          <span>FIGMA</span><i class="sep">&#10022;</i>
+          <span>EC2 &bull; S3 &bull; IAM &bull; VPC</span><i class="sep">&#10022;</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== STATS STRIP (LEMON BAND) ==================== -->
+    <section class="stats-band" aria-label="Tech stack summary metrics">
+      <div class="container stats-grid">
+        <div class="stat-card reveal">
+          <div class="stat-num" id="statDomains">0</div>
+          <div class="stat-label">Core Domains</div>
+          <span class="stat-note">Languages to AWS</span>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-num" id="statTools">0</div>
+          <div class="stat-label">Documented Tools</div>
+          <span class="stat-note">Verified in inventory</span>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-num" id="statAws">5</div>
+          <div class="stat-label">AWS Cloud Services</div>
+          <span class="stat-note">EC2 &bull; S3 &bull; IAM &bull; VPC &bull; Bedrock</span>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-num">2026</div>
+          <div class="stat-label">Living Reference</div>
+          <span class="stat-note">Updated Dec 20</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE TECH STACK ==================== -->
+    <section class="section stack-section" id="stack">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">01 / Detailed Stack Breakdown</span>
+            <h2 class="section-title">
+              Everything I build with
+              <span class="title-squiggle" aria-hidden="true">
+                <svg viewBox="0 0 180 16" fill="none">
+                  <path class="draw-stroke" d="M2 10C18 2 34 15 52 8C70 1 88 15 106 8C124 1 142 15 160 8C168 5 174 7 178 9" stroke="#f5e61b" stroke-width="3.5" stroke-linecap="round" />
+                </svg>
+              </span>
+            </h2>
+            <p class="section-desc">
+              Filter by domain, search any tool, or <strong>click any card</strong> to inspect full notes, configs, and caveats from my living tech stack document.
+            </p>
+          </div>
+          <span class="margin-doodle" aria-hidden="true">click cards for notes! &#10549;</span>
+        </div>
+
+        <!-- Controls bar -->
+        <div class="stack-controls reveal">
+          <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter stack by category"></div>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+            <input type="search" id="stackSearch" placeholder="Search Python, ArgoCD, VPC, JUCE..." aria-label="Search tech stack" />
+            <button type="button" id="clearSearch" class="clear-search" aria-label="Clear search" hidden>&times;</button>
+          </div>
+        </div>
+
+        <div class="stack-status-line">
+          <span id="stackResultCount">Showing all items</span>
+          <span class="stack-hint">Tip: Press <kbd>/</kbd> to search &bull; <kbd>Esc</kbd> to close drawer</span>
+        </div>
+
+        <div class="stack-grid" id="stackGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE ARCHITECTURE SKETCH ==================== -->
+    <section class="section arch-section" id="architecture">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">02 / End-to-End Blueprint</span>
+            <h2 class="section-title">How my stack connects</h2>
+            <p class="section-desc">
+              An interactive sketchbook map tracing how UI design, APIs, AI agents, databases, GitOps delivery, and AWS infrastructure fit together. <strong>Hover or focus a layer</strong> to highlight its flow.
+            </p>
+          </div>
+          <span class="margin-doodle" aria-hidden="true">hand-wired flow &#9998;</span>
+        </div>
+
+        <div class="arch-board reveal">
+          <svg class="arch-svg" viewBox="0 0 1120 430" role="img" aria-label="Interactive architecture diagram connecting Frontend, Backend and AI, Data, DevOps GitOps, and AWS Cloud layers">
+            <!-- Hand-drawn background grid lines -->
+            <defs>
+              <pattern id="bp-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(245,230,27,0.08)" stroke-width="1" />
+              </pattern>
+              <marker id="arrow-lemon" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f5e61b" />
+              </marker>
+            </defs>
+            <rect width="1120" height="430" rx="14" fill="url(#bp-grid)" />
+
+            <!-- Animated connection paths -->
+            <g class="arch-edges" fill="none" stroke-width="3" stroke-linecap="round">
+              <path class="arch-edge" data-from="frontend" data-to="backend" d="M 248 121 C 308 121, 318 121, 372 121" marker-end="url(#arrow-lemon)" />
+              <path class="arch-edge" data-from="backend" data-to="data" d="M 628 121 C 685 121, 695 121, 751 121" marker-end="url(#arrow-lemon)" />
+              <path class="arch-edge" data-from="frontend" data-to="devops" d="M 138 196 C 138 232, 260 210, 260 245" marker-end="url(#arrow-lemon)" />
+              <path class="arch-edge" data-from="backend" data-to="devops" d="M 480 196 C 480 222, 430 222, 430 245" marker-end="url(#arrow-lemon)" />
+              <path class="arch-edge" data-from="devops" data-to="aws" d="M 552 323 C 612 323, 628 323, 681 323" marker-end="url(#arrow-lemon)" />
+              <path class="arch-edge" data-from="data" data-to="aws" d="M 880 196 C 880 220, 880 226, 880 245" marker-end="url(#arrow-lemon)" />
+            </g>
+
+            <!-- Node 1: Frontend & AI-Assisted Design -->
+            <g class="arch-node" data-node="frontend" tabindex="0" transform="translate(28, 46)">
+              <rect x="6" y="6" width="220" height="150" rx="10" fill="#f5e61b" />
+              <rect x="0" y="0" width="220" height="150" rx="10" class="node-surface" stroke="#0c0c0a" stroke-width="3" />
+              <rect x="0" y="0" width="220" height="34" rx="8" fill="#f5e61b" />
+              <text x="14" y="22" class="node-tag">01 / CLIENT &amp; UX</text>
+              <text x="14" y="60" class="node-title">Frontend &amp; Design</text>
+              <text x="14" y="84" class="node-item">&bull; React.js, HTML &amp; CSS</text>
+              <text x="14" y="106" class="node-item">&bull; Figma UI/UX Systems</text>
+              <text x="14" y="128" class="node-item">&bull; Claude Code Prompting</text>
+            </g>
+
+            <!-- Node 2: APIs, AI Agents & Runtimes -->
+            <g class="arch-node" data-node="backend" tabindex="0" transform="translate(376, 46)">
+              <rect x="6" y="6" width="252" height="150" rx="10" fill="#f5e61b" />
+              <rect x="0" y="0" width="252" height="150" rx="10" class="node-surface" stroke="#0c0c0a" stroke-width="3" />
+              <rect x="0" y="0" width="252" height="34" rx="8" fill="#f5e61b" />
+              <text x="14" y="22" class="node-tag">02 / API, AI &amp; SYSTEMS</text>
+              <text x="14" y="60" class="node-title">Agents, APIs &amp; Apps</text>
+              <text x="14" y="84" class="node-item">&bull; FastAPI &bull; AWS Bedrock Agents</text>
+              <text x="14" y="106" class="node-item">&bull; NumPy &bull; subprocess / os / shlex</text>
+              <text x="14" y="128" class="node-item">&bull; Node.js &bull; C++ / JUCE GUIs</text>
+            </g>
+
+            <!-- Node 3: Data & ORM -->
+            <g class="arch-node" data-node="data" tabindex="0" transform="translate(756, 46)">
+              <rect x="6" y="6" width="246" height="150" rx="10" fill="#f5e61b" />
+              <rect x="0" y="0" width="246" height="150" rx="10" class="node-surface" stroke="#0c0c0a" stroke-width="3" />
+              <rect x="0" y="0" width="246" height="34" rx="8" fill="#f5e61b" />
+              <text x="14" y="22" class="node-tag">03 / PERSISTENCE</text>
+              <text x="14" y="60" class="node-title">Databases &amp; ORM</text>
+              <text x="14" y="84" class="node-item">&bull; PostgreSQL (SQL)</text>
+              <text x="14" y="106" class="node-item">&bull; MySQL (RDBMS)</text>
+              <text x="14" y="128" class="node-item">&bull; Prisma (schema.prisma)</text>
+            </g>
+
+            <!-- Node 4: DevOps & GitOps -->
+            <g class="arch-node" data-node="devops" tabindex="0" transform="translate(216, 250)">
+              <rect x="6" y="6" width="336" height="146" rx="10" fill="#f5e61b" />
+              <rect x="0" y="0" width="336" height="146" rx="10" class="node-surface" stroke="#0c0c0a" stroke-width="3" />
+              <rect x="0" y="0" width="336" height="34" rx="8" fill="#f5e61b" />
+              <text x="14" y="22" class="node-tag">04 / CI/CD &amp; GITOPS</text>
+              <text x="14" y="60" class="node-title">Build &rarr; Ship &rarr; Orchestrate</text>
+              <text x="14" y="84" class="node-item">&bull; GitHub Actions &bull; GitLab CI &bull; Jenkins</text>
+              <text x="14" y="106" class="node-item">&bull; ArgoCD (GitOps) &bull; Docker &bull; Kubernetes</text>
+              <text x="14" y="128" class="node-item">&bull; Linux / Ubuntu &bull; Shell Scripting</text>
+            </g>
+
+            <!-- Node 5: AWS Cloud Foundation -->
+            <g class="arch-node" data-node="aws" tabindex="0" transform="translate(686, 250)">
+              <rect x="6" y="6" width="390" height="146" rx="10" fill="#f5e61b" />
+              <rect x="0" y="0" width="390" height="146" rx="10" class="node-surface" stroke="#0c0c0a" stroke-width="3" />
+              <rect x="0" y="0" width="390" height="34" rx="8" fill="#f5e61b" />
+              <text x="14" y="22" class="node-tag">05 / CLOUD INFRASTRUCTURE (AWS)</text>
+              <text x="14" y="60" class="node-title">Secure Virtual Cloud Base</text>
+              <text x="14" y="84" class="node-item">&bull; EC2 (Compute) &bull; S3 (Object Storage)</text>
+              <text x="14" y="106" class="node-item">&bull; VPC (Subnets, NAT/IGW, SGs, NACLs, Peering)</text>
+              <text x="14" y="128" class="node-item">&bull; AWS IAM (Roles, Policies, MFA) &bull; Bedrock</text>
+            </g>
+          </svg>
+
+          <div class="arch-caption" id="archCaption" aria-live="polite">
+            <span class="caption-badge">INSPECTOR</span>
+            <p>Hover, click, or focus any box above to see how that layer integrates with the rest of the inventory.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OVERVIEW MATRIX TABLE ==================== -->
+    <section class="section matrix-section" id="matrix">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">03 / Overview Matrix</span>
+            <h2 class="section-title">Spec sheet summary</h2>
+            <p class="section-desc">
+              A crisp, single-glance reference table matching Section 1 of my Tech Stack Inventory.
+            </p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="copyInventoryBtn">
+            Copy Markdown Summary
+          </button>
+        </div>
+
+        <div class="matrix-wrap reveal">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Core Technologies</th>
+                <th scope="col">Primary Focus</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS / ACHIEVEMENT SLOTS ==================== -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">04 / Featured Work &amp; Showcase Slots</span>
+            <h2 class="section-title">Projects powered by this stack</h2>
+            <p class="section-desc">
+              Ready-to-link project cards wired to <code>PORTFOLIO_CONFIG.projects</code> in <code>script.js</code> &mdash; swap in your real repo URLs, live demos, and screenshots in seconds.
+            </p>
+          </div>
+          <span class="margin-doodle" aria-hidden="true">editable slots &#9733;</span>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== LIVING ROADMAP (STICKY NOTES) ==================== -->
+    <section class="section roadmap-section" id="roadmap">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">05 / Section 3 &bull; Living Reference Notes</span>
+            <h2 class="section-title">To be expanded next</h2>
+            <p class="section-desc">
+              Tracks pinned straight from the &ldquo;Additional Stack &amp; Notes&rdquo; section of my inventory &mdash; kept visible so this portfolio grows right alongside my work.
+            </p>
+          </div>
+          <span class="margin-doodle" aria-hidden="true">pinned notes &darr;</span>
+        </div>
+
+        <div class="sticky-board" id="roadmapBoard"></div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT / FOOTER ==================== -->
+    <section class="contact-section" id="contact">
+      <div class="container contact-inner">
+        <div class="contact-copy reveal">
+          <span class="contact-kicker">06 / Let&rsquo;s build something sharp</span>
+          <h2 class="contact-title">
+            Got a system to ship,<br />
+            an agent to wire, or<br />
+            a UI to sketch?
+          </h2>
+          <p class="contact-desc">
+            Update your name, email, and profile links inside the single <code>PORTFOLIO_CONFIG</code> object at the top of <code>script.js</code>.
+          </p>
+
+          <div class="contact-actions">
+            <a href="mailto:you@example.com" class="btn btn-black" id="emailLink">
+              <span id="emailText">you@example.com</span> &nearr;
+            </a>
+            <button type="button" class="btn btn-white-ink" id="copyEmailBtn">
+              Copy Email
+            </button>
+          </div>
+
+          <div class="social-row" id="socialRow"></div>
+        </div>
+
+        <div class="contact-card reveal">
+          <div class="card-pin" aria-hidden="true"></div>
+          <p class="hand-label">quick checklist</p>
+          <ul class="check-list">
+            <li><span class="chk">&#10003;</span> Plain HTML, CSS &amp; JS &mdash; zero build step</li>
+            <li><span class="chk">&#10003;</span> Full Dec 20, 2026 inventory included</li>
+            <li><span class="chk">&#10003;</span> Dark Ink &amp; Paper Zine theme toggle</li>
+            <li><span class="chk">&#10003;</span> Confirm <code>JUCE</code> &amp; <code>VPC</code> notes</li>
+            <li><span class="chk">&#10003;</span> Plug in your real name &amp; repo links</li>
+          </ul>
+          <a href="#top" class="back-top-btn">
+            Back to top &uarr;
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="yearNow">2026</span> <strong id="footerName">YOUR NAME</strong> &mdash; Hand-coded with HTML, CSS &amp; JS.</p>
+      <p class="footer-note">Lemon Yellow &amp; Carbon Black Sketchbook Edition &bull; Updated Dec 20, 2026</p>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OVER INSPECTOR DRAWER ==================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="inspector-drawer" id="inspectorDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-badge" id="drawerCategory">CATEGORY</span>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close details">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <h3 id="drawerTitle">Technology</h3>
+      <p class="drawer-lead" id="drawerSummary"></p>
+
+      <div class="drawer-block">
+        <h4>Key Details &amp; Usage</h4>
+        <ul id="drawerDetails"></ul>
+      </div>
+
+      <div class="drawer-note" id="drawerNoteWrap" hidden>
+        <strong>Inventory Note</strong>
+        <p id="drawerNote"></p>
+      </div>
+
+      <div class="drawer-block">
+        <h4>Related Tags</h4>
+        <div class="drawer-tags" id="drawerTags"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
